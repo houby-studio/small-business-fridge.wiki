@@ -6,6 +6,10 @@ Otherwise API returns `Status code: 400 Bad Request` and link to this documentat
 > Custom header  
 > `sbf-API-secret: vErYs3cR3tK3yPr3fEr4bLyR4nD0mH4sh`
 
+## API functions
+
+* [customerName](#customerName)
+
 # customerName
 
 Find user's display name via keypad Id.
@@ -28,7 +32,7 @@ Suppose you want to find **display name** for customer with keypadId 3.
 
 ### Request
 
-`curl --header "sbf-API-secret: secret_key" https://lednice.prdelka.eu/api/customerName?customer=3`
+`curl --header "sbf-API-secret: secret_key" https://example.com/api/customerName?customer=3`
 
 ### Results
 
