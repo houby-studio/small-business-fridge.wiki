@@ -32,7 +32,7 @@ Suppose you want to find **display name** for customer with keypadId 3.
 
 ### Request
 
-`curl --header "sbf-API-secret: secret_key" https://example.com/api/customerName?customer=3`
+`curl -H "sbf-API-secret: secret_key" https://example.com/api/customerName?customer=3`
 
 ### Results
 
