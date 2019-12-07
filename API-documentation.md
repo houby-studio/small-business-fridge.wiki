@@ -17,6 +17,7 @@ If the secret key is wrong or not sent at all, API returns `Status code: 400 Bad
 # API functions
 
 * [customerName](#customerName)
+* [keypadOrder](#keypadOrder)
 
 # customerName
 
@@ -32,7 +33,7 @@ Very straightforward function. Supply customer's **keypadId** (Number). If suppl
 
 | Name | Type | Description |
 | --- | --- | --- |
-| `customer` | `string` | **Required**. The query contains number which represents customer's keypadId. |
+| `customer` | `number` | **Required**. The query contains number which represents customer's keypadId. |
 
 ## Example
 
@@ -49,4 +50,45 @@ Status: 200 OK
 ```
 ```json
 "John Smith"
+```
+
+# keypadOrder
+
+Order a specified product with specified customer via keypad Id.
+
+`POST /api/keypadOrder`
+
+## Considerations for ordering product
+
+Supply customer's **keypadId** (Number) and product's **keypadId** (Number). If customer is found, then function continues to search for product. If product is found, function continues to search for product's delivery, which has **amount_left** greater than zero. If all those prerequisites are met, then order is made just like when user orders via website. Additionally the parameter **keypadOrder** is set to `true` in the order document to distinguish orders made via website and via API. API returns `Status code: 200 OK` and object containing user object, product name and price.  
+If user is not found, API returns `Status code: 404 Not Found` and JSON with string `"USER_NOT_FOUND"`.  
+If product is not found, API returns `Status code: 404 Not Found` and JSON with string `"PRODUCT_NOT_FOUND"`.  
+If there are no deliveries with **amount_left** greater than zero, API returns `Status code: 404 Not Found` and JSON with string `"STOCK_NOT_FOUND"`.  
+
+## Parameters
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `customer` | `number` | **Required**. The query contains number which represents customer's keypadId. |
+| `product` | `number` | **Required**. The query contains number which represents product's keypadId. |
+
+## Example
+
+Suppose you are customer with keypadId 2 and want to order product with keyPadId 4.
+
+### Request
+
+`curl -H "sbf-API-secret: secret_key" https://example.com/api/keypadOrder?customer=2&product=4`
+
+### Results
+
+```headers
+Status: 200 OK
+```
+```json
+{
+  user: {
+    TODO
+  }
+}
 ```
