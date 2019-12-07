@@ -78,7 +78,7 @@ Suppose you are customer with keypadId 2 and want to order product with keyPadId
 
 ### Request
 
-`curl -H "sbf-API-secret: secret_key" https://example.com/api/keypadOrder?customer=2&product=4`
+`curl -H "sbf-API-secret: secret_key" -H "Content-Type: application/json" -X POST -d {"customer":1,"product":3} https://example.com/api/keypadOrder`
 
 ### Results
 
@@ -87,8 +87,22 @@ Status: 200 OK
 ```
 ```json
 {
-  user: {
-    TODO
+'user': {
+  'admin': false,
+  'supplier': false,
+  'showAllProducts': false,
+  'sendMailOnEshopPurchase': true,
+  '_id': '0174633d6211e22fe14b6438',
+  'oid': '12cf4401-c877-4365-8219-dc355111db4a',
+  'displayName': 'Šindelář Jakub',
+  'email': 'jakub.sindelar@mountfield.cz',
+  'keypadId': 1,
+  '__v':0,
+  'IBAN': 'CZ1234567890123456789012345'
+  },
+'product': {
+  'name': 'Monster Rossi',
+  'price': 3
   }
 }
 ```
