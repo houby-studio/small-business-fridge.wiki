@@ -85,7 +85,8 @@ Suppose you are customer with keypadId 2 and want to order product with keyPadId
 ```headers
 Status: 200 OK
 ```
-```json
+
+```js
 {
 'user': {
   'admin': false,
