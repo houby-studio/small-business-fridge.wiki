@@ -78,7 +78,7 @@ Suppose you are customer with keypadId 2 and want to order product with keyPadId
 
 ### Request
 
-`curl -H "sbf-API-secret: secret_key" -H "Content-Type: application/json" -X POST -d {"customer":1,"product":3} https://example.com/api/keypadOrder`
+`curl -H "sbf-API-secret: secret_key" -H "Content-Type: application/json" -X POST -d '{"customer":1,"product":3}' https://example.com/api/keypadOrder`
 
 ### Results
 
