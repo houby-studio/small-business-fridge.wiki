@@ -56,10 +56,10 @@ services:
       - CREDS_COOKIE_ENCRYPTION_VALUE=disbeshorter
       - CREDS_DESTROY_SESSION_URL=https://localhost/
     ports:
-      - "3000:3000
+      - 3000:3000
     volumes:
-      - "images:/usr/src/app/public/images"
-      - "backup:/usr/src/app/public/database-backup"
+      - images:/usr/src/app/public/images
+      - backup:/usr/src/app/public/database-backup
     restart: unless-stopped
     image: your-name/small-business-fridge
 volumes:
