@@ -18,7 +18,7 @@ docker run -d -p 3000:3000 \
 -e API_SECRET=veryveryverysecretapikey \
 -e MAIL_PORT=25 \
 -e MAIL_HOST=localhost \
--e MAIL_FROM="Lednice IT<noreply@example.com>" \
+-e MAIL_FROM="Small Business Fridge <noreply@example.com>" \
 -e MAIL_USERNAME=noreply@example.eu \
 -e MAIL_PASSWORD=password \
 -e MAIL_SYSTEM=helpdesk@example.com \
@@ -48,7 +48,7 @@ services:
       - API_SECRET=veryveryverysecretapikey
       - MAIL_PORT=25
       - MAIL_HOST=localhost
-      - MAIL_FROM="Lednice IT<noreply@example.com>"
+      - MAIL_FROM="Small Business Fridge <noreply@example.com>"
       - MAIL_USERNAME=noreply@example.eu
       - MAIL_PASSWORD=password
       - MAIL_SYSTEM=helpdesk@example.com
