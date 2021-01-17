@@ -19,6 +19,8 @@ docker run -d -p 3000:3000 \
 -e MAIL_PORT=25 \
 -e MAIL_HOST=localhost \
 -e MAIL_FROM="Lednice IT<noreply@example.com>" \
+-e MAIL_USERNAME=noreply@example.eu \
+-e MAIL_PASSWORD=password \
 -e MAIL_SYSTEM=helpdesk@example.com \
 -e CREDS_IDENTITY_METADATA=https://login.microsoftonline.com/tenant-id/v2.0/.well-known/openid-configuration \
 -e CREDS_CLIENT_ID=some-client-id \
@@ -47,6 +49,8 @@ services:
       - MAIL_PORT=25
       - MAIL_HOST=localhost
       - MAIL_FROM="Lednice IT<noreply@example.com>"
+      - MAIL_USERNAME=noreply@example.eu
+      - MAIL_PASSWORD=password
       - MAIL_SYSTEM=helpdesk@example.com
       - CREDS_IDENTITY_METADATA=https://login.microsoftonline.com/tenant-id/v2.0/.well-known/openid-configuration
       - CREDS_CLIENT_ID=some-client-id
