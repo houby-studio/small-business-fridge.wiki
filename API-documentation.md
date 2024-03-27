@@ -6,7 +6,7 @@ This project also integrates with embedded keypad and mobile scanner app, which 
 
 Due to the fact, that APIs are used by simple embedded device, which runs compiled static code, we don't use OAuth or other token based access system. It is simply HTTPS and pre-shared API secret key, which is sent in header with each request. All APIs in **small-business-fridge** are currently protected in this manner as there are no public functions.
 
-## Custom header
+## HTTP header
 
 By default, each request has to contain header called 'sbf-API-secret' and value of the secret key, which is supplied in config.js file.  
 If the secret key is wrong or not sent at all, API returns `Status code: 400 Bad Request` and JSON object with error and link to this documentation.
